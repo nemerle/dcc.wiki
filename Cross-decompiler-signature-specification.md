@@ -17,8 +17,9 @@ WILDCARD : "." | "?";
 SYM_REF_NAME : Ident;
 ```
 
-TODO: Specify cross-decompiler Target_Machine enum  ( maybe use part of gcc/clang compiler triple ? )
-TODO: Specify cross-decompiler Target_Endianness enum ()
+* TODO: Specify cross-decompiler Target_Machine enum  ( maybe use part of gcc/clang compiler triple ? )
+* TODO: Specify cross-decompiler Target_Endianness enum ()
+
 ```json
 {
 "Group": {
