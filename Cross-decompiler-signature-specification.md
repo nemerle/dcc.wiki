@@ -22,6 +22,8 @@ SYM_REF_NAME : Ident;
 SYM_REF_NAME is used to disambiguate between same-byte patterns referencing different, known symbols.
 As such, pattern matching should happen bottom-up ( where bottom is a set of non-ambiguous PATTERNs )
 
+PATTERN_REF is used to reference named patterns, since some patterns might be the same between compiler versions/compiler flags.
+
 _NOTE_: If decompiler does not handle disambiguation by SYM_REF_NAME it should discard all patterns differing by SYM_REF_NAME only.
 
 EBNF-like definition for DATA definition
