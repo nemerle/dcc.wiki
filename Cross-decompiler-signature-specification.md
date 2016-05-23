@@ -6,7 +6,7 @@ REQUIREMENTS:
 * **PATTERN** **TAGS** should not override the containing **GROUP'S** tags.
 * Given a set of **TAGS** every **PATTERN** with that set must be unique
 
-Required TAGS: Compiler_Vendor,Compiler_Version,Compiler_Language,Target_Machine,Target_Endianness
+Required TAGS: Compiler_Vendor,Compiler_Version,Compiler_Language,Compiler_Flags,Target_Machine,Target_Endianness
 
 EBNF-like definition for PATTERN definition
 ```antlr
@@ -47,7 +47,9 @@ FREEFORM_DATA: (Ident "=" QuotedString)+; // comments, links to documentation, e
   ],
   "Patterns": [
     { 
-      "Tags": [],
+      "Tags": [
+        { "Compiler_Flags": "-ms" },
+      ],
       "If": {},
       "Then": {}
     }
