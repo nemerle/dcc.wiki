@@ -8,6 +8,15 @@ REQUIREMENTS:
 
 Required TAGS: Compiler_Vendor,Compiler_Version,Compiler_Language,Target_Machine,Target_Endianness
 
+EBNF-like definition for PATTERN definition
+```ebnf
+PATTERN :  ("Offset" Number (MATCH_BYTES | SYM_REF_NAME))+
+MATCH_BYTES : (HEX_BYTE | WILDCARD)+
+HEXBYTE : "0x" HEX_DIGIT HEX_DIGIT
+WILDCARD : "." | "?"
+SYM_REF_NAME : 
+```
+
 TODO: Specify cross-decompiler Target_Machine enum  ( maybe use part of gcc/clang compiler triple ? )
 TODO: Specify cross-decompiler Target_Endianness enum ()
 ```json
