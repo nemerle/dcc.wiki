@@ -6,12 +6,13 @@ REQUIREMENTS:
 * **PATTERN** **TAGS** should not override the containing **GROUP'S** tags.
 * Given a set of **TAGS** every **PATTERN** with that set must be unique
 
-Required TAGS: Compiler_Vendor,Compiler_Version,Compiler_Language,Compiler_Flags,Target_Machine,Target_Endianness
+Required TAGS: Vendor,Version,Product,Source_Language,Compiler_Flags,Target_Machine,Target_Endianness
 
 EBNF-like definition for PATTERN definition
 ```antlr
-PATTERN :  PATTERN_ID? ("Offset" Number (MATCH_BYTES | SYM_REF_NAME))+ | "@" PATTERN_REF;
+PATTERN :  PATTERN_ID? ("Offset" OFFSET_SPEC (MATCH_BYTES | SYM_REF_NAME))+ | "@" PATTERN_REF;
 PATTERN_ID : Ident;
+OFFSET_SPEC : Number | "$EntryPoint";
 PATTERN_REF : Ident;
 MATCH_BYTES : "[" (HEX_BYTE | WILDCARD)+ "]";
 HEXBYTE : HEX_DIGIT HEX_DIGIT;
@@ -25,9 +26,11 @@ _NOTE_: If decompiler does not handle disambiguation by SYM_REF_NAME it should d
 
 EBNF-like definition for DATA definition
 ```antlr
-DATA: SYMBOL_NAME ("Typedef" C_TYPEDEF)? ("Meta" FREEFORM_DATA)?;
-SYMBOL_NAME: "Name" Ident; // Ident is a raw symbol name - no demangling should be done here
-C_TYPEDEF: QuotedString; // C typedef extended with custom calling convention attributes
+DATA:          (SYMBOL_DEF META_DEF?) | META_DEF;
+META_DEF:      "Meta" FREEFORM_DATA;
+SYMBOL_DEF:    "Symbol" SYMBOL_NAME ("Typedef" C_TYPEDEF)?;
+SYMBOL_NAME:   "Name" Ident; // Ident is a raw symbol name - no demangling should be done here
+C_TYPEDEF:     QuotedString; // C typedef extended with custom calling convention attributes
 FREEFORM_DATA: (Ident "=" QuotedString)+; // comments, links to documentation, etc.
 ```
 
@@ -39,9 +42,10 @@ FREEFORM_DATA: (Ident "=" QuotedString)+; // comments, links to documentation, e
 {
 "Group": {
   "Tags": [
-    { "Compiler_Vendor": "Borland" },
-    { "Compiler_Language": "C" },
-    { "Compiler_Version": "Turbo C 2.0" },
+    { "Vendor": "Borland" },
+    { "Source_Language": "C" },
+    { "Product": "Turbo C" },
+    { "Version": "2.0" },
     { "Target_Machine": "x86-16" },
     { "Target_Endianness": "Little" },
   ],
