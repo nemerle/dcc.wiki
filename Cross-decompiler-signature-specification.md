@@ -9,18 +9,27 @@ REQUIREMENTS:
 Required TAGS: Compiler_Vendor,Compiler_Version,Compiler_Language,Target_Machine,Target_Endianness
 
 EBNF-like definition for PATTERN definition
-```ebnf
-PATTERN :  ("Offset" Number (MATCH_BYTES | SYM_REF_NAME))+;
+```antlr
+PATTERN :  PATTERN_ID? ("Offset" Number (MATCH_BYTES | SYM_REF_NAME))+ | "@" PATTERN_REF;
+PATTERN_ID : Ident;
+PATTERN_REF : Ident;
 MATCH_BYTES : (HEX_BYTE | WILDCARD)+;
 HEXBYTE : "0x" HEX_DIGIT HEX_DIGIT;
 WILDCARD : "." | "?";
 SYM_REF_NAME : Ident;
 ```
-
 SYM_REF_NAME is used to disambiguate between same-byte patterns referencing different, known symbols.
 As such, pattern matching should happen bottom-up ( where bottom is a set of non-ambiguous PATTERNs )
 
 _NOTE_: If decompiler does not handle disambiguation by SYM_REF_NAME it should discard all patterns differing by SYM_REF_NAME only.
+
+EBNF-like definition for DATA definition
+```antlr
+DATA: SYMBOL_NAME ("Typedef" C_TYPEDEF)? ("Meta" FREEFORM_DATA)?;
+SYMBOL_NAME: "Name" Ident; // Ident is a raw symbol name - no demangling should be done here
+C_TYPEDEF: QuotedString; // C typedef extended with custom calling convention attributes
+FREEFORM_DATA: (Ident "=" QuotedString)+; // comments, links to documentation, etc.
+```
 
 
 * TODO: Specify cross-decompiler Target_Machine enum  ( maybe use part of gcc/clang compiler triple ? )
